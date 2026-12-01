@@ -1,0 +1,571 @@
+======================================================================
+  rpi 会话审计报告
+======================================================================
+
+  会话总数:     708
+  记录总数:     694,750
+  消息条目:     62,914
+  操作总数:     1054
+  工具调用:     31669
+  磁盘占用:     915.5 MB
+
+  时间跨度:     2026-10-27 01:12:17 UTC → 2026-12-01 10:55:26 UTC
+  跨度时长:     849h43m
+
+──────────────────────────────────────────────────────────────────────
+  会话按日期分布
+──────────────────────────────────────────────────────────────────────
+  2026-10-27    2  ██
+  2026-10-28   10  ██████████
+  2026-10-29    3  ███
+  2026-10-31   12  ████████████
+  2026-11-01    4  ████
+  2026-11-02   32  ████████████████████████████████
+  2026-11-03    1  █
+  2026-11-04   11  ███████████
+  2026-11-06    3  ███
+  2026-11-07   29  █████████████████████████████
+  2026-11-08    8  ████████
+  2026-11-09   29  █████████████████████████████
+  2026-11-10   37  █████████████████████████████████████
+  2026-11-11   25  █████████████████████████
+  2026-11-12   91  ████████████████████████████████████████
+  2026-11-13   13  █████████████
+  2026-11-14   34  ██████████████████████████████████
+  2026-11-15   41  ████████████████████████████████████████
+  2026-11-16    9  █████████
+  2026-11-17   12  ████████████
+  2026-11-18   12  ████████████
+  2026-11-19   39  ███████████████████████████████████████
+  2026-11-20   76  ████████████████████████████████████████
+  2026-11-21   17  █████████████████
+  2026-11-22   16  ████████████████
+  2026-11-23   59  ████████████████████████████████████████
+  2026-11-24   12  ████████████
+  2026-11-25   16  ████████████████
+  2026-11-26    5  █████
+  2026-11-27    2  ██
+  2026-11-28   25  █████████████████████████
+  2026-11-29    9  █████████
+  2026-11-30    7  ███████
+  2026-12-01    6  ██████
+
+──────────────────────────────────────────────────────────────────────
+  工具使用分布
+──────────────────────────────────────────────────────────────────────
+  bash         27795  ████████████████████████████████████████
+  read          1855  ██
+  edit          1137  █
+  write          468  
+  docs           392  
+  durable         22  
+
+──────────────────────────────────────────────────────────────────────
+  操作结果分布
+──────────────────────────────────────────────────────────────────────
+  completed      856  (81.2%)
+  aborted        127  (12.0%)
+  failed          55  (5.2%)
+  (未完成)           15  (1.4%)
+  declined         1  (0.1%)
+
+──────────────────────────────────────────────────────────────────────
+  异常会话详情
+──────────────────────────────────────────────────────────────────────
+  文件: 2026-11-19T11-49-38-706Z_5d3d31c2-cbab-4700-8dd2-52d48699138
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-10T10-39-20-593Z_86906c7c-d69a-4f34-afaa-93706b38af0
+    outcome=aborted
+
+  文件: 2026-11-10T12-16-34-873Z_a52b5942-6d6e-4c2c-b47b-7fbe1d8170f
+    outcome=aborted
+
+  文件: 2026-11-11T11-01-38-941Z_3730cbf7-e8c8-4b4d-9d1b-de30daa2255
+    outcome=aborted
+
+  文件: 2026-11-11T11-46-34-648Z_7fc3d920-23b8-486f-a603-5fe766ef12f
+    outcome=aborted
+
+  文件: 2026-11-11T12-40-04-701Z_df9640a3-3166-42c0-96f7-f8851a4d3b3
+    outcome=aborted
+
+  文件: 2026-11-11T12-42-10-474Z_7b73e773-59ef-4e01-8278-16b738b0dd7
+    outcome=aborted
+
+  文件: 2026-11-12T10-26-52-021Z_16086b01-e5df-4586-b475-dc4947a0564
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-13T02-04-28-636Z_f40e84e6-3a2a-445f-8b51-24f10e8e33e
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-14T08-37-10-963Z_e5159c19-71fc-4dcd-b6ec-9c730f13412
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-15T03-14-02-157Z_e2a678ae-e44a-418b-9083-14038e7ab24
+    outcome=aborted
+
+  文件: 2026-11-15T03-20-42-180Z_ef963a6e-7f65-4e32-b1bf-0d2d5512554
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-15T07-38-43-751Z_89704349-4680-4d16-95ae-7584ed99487
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-15T13-55-10-576Z_ba9bc5f1-ab1f-4025-b4f7-b56270cadc5
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-15T14-17-09-328Z_255b1dc9-4a13-4127-bbc2-691d5189961
+    outcome=aborted
+
+  文件: 2026-11-15T14-19-17-035Z_5e2d2518-204f-4699-bb4b-90863c2bb1f
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (https://api.deepseek.com/v1/responses)'}
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (https://api.deepseek.com/v1/responses)'}
+    outcome=failed  error={'code': 'error', 'message': 'sse error: error reading sse body: error decoding response body (caused by: request or response body error; error reading a body from connection; Connection reset by peer (os error 104))'}
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"upstream_timeout","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"upstream timed out: rotation stopped (another account would hit the same slow upstream), please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-16T03-03-19-509Z_2ce33250-91b1-4235-8c76-9dd3c65b0d1
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-18T08-40-40-720Z_4c300905-48a0-42b1-8365-f79e0e671f3
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 400: {"error":{"code":"model_unavailable","gateway_hint":"model_blocked: 3 account(s) cooling down this model; earliest unblock at 2026-11-19T00:15:39+08:00; upstream: 11102 model not available","message":"model is unavailable on every account (per-model cooldown), try another model","type":"api_error"}}'}
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-18T15-19-45-877Z_0c943a99-d5ca-4c6a-86eb-a354f39cbfb
+    outcome=failed  error={'code': 'error', 'message': 'http error 400: {"error":{"code":"model_unavailable","gateway_hint":"upstream has no such model on this backend; switch model or retry on another account","message":"{\\"code\\":11102,\\"msg\\":\\"model [hy4free] service info not found\\",\\"requestId\\":\\"bb8df995c5ce5740b2971e06cc0d3c5b\\",\\"retry_policy\\":{\\"retry\\":false},\\"displayMsg\\":{\\"en\\":\\"Model unavailable. Please switch models\\",\\"zh\\":\\"当前模型不可用，请切换模型\\",\\"zh-hant\\":\\"目前模型無法使用，請切換模型\\"},\\"displayTips\\":{\\"en\\":\\"This model is not connected or is missing configuration, so the server cannot invoke it. Please check the model configuration or switch to another model.\\",\\"zh\\":\\"这个模型没有接入或缺少配置，服务端无法调用。请检查模型配置或换个模型。\\",\\"zh-hant\\":\\"此模型尚未接入或缺少設定，服務端無法呼叫。請檢查模型設定或改用其他模型。\\"},\\"actions\\":[\\"SWITCH_MODEL\\",\\"SUBMIT_FEEDBACK\\",\\"RETRY\\"]}","type":"api_error"}}'}
+
+  文件: 2026-11-19T11-20-45-487Z_1b21ccf8-472b-40af-bdbf-6a3bf320a84
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-20T10-39-39-823Z_4919233d-9b39-42a5-a187-13858483dbe
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-21T02-37-46-294Z_41bc3dab-63c6-4765-9469-e8388ca8e6f
+    outcome=aborted
+
+  文件: 2026-11-21T11-24-42-634Z_d04b2c4d-d046-401c-ac29-15a9b4991f6
+    outcome=aborted
+
+  文件: 2026-11-11T10-22-30-422Z_1d360c92-2388-46ca-9cb8-25300212551
+    outcome=aborted
+
+  文件: 2026-11-11T08-32-35-396Z_4c95c9da-a5fb-473c-924d-ef58815c809
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-12T07-33-52-481Z_885fbd99-d11a-42ef-a2dd-b500a279bd4
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-12T13-34-16-612Z_10a73df0-8094-42a2-a4b6-b2569237ed8
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-14T11-22-09-289Z_0e29b739-6b8b-432c-bc3c-58cb00a779e
+    outcome=aborted
+
+  文件: 2026-11-14T11-41-13-797Z_72ea4bf2-ba9a-48d2-a047-2020659f207
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-14T14-28-22-391Z_44a752ff-35a3-47b3-a5a7-4bb5a5568a3
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=aborted
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+    outcome=failed  error={'code': 'error', 'message': 'http error: http transport error: error sending request for url (http://127.0.0.1:7863/v1/chat/completions)'}
+
+  文件: 2026-11-19T11-50-40-573Z_f5cb08fd-bf26-418a-a494-5839a102859
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-22T09-07-37-630Z_8927947f-b613-41d6-9182-a984e840072
+    outcome=aborted
+
+  文件: 2026-11-25T08-20-08-511Z_85e056a4-6ddf-4c2a-8bb2-4b6bd327f9e
+    outcome=aborted
+
+  文件: 2026-11-25T13-18-53-463Z_f52e8842-dfdf-4bd5-99f4-b0e23938bc8
+    outcome=aborted
+
+  文件: 2026-11-25T14-49-15-208Z_67a559ff-b112-4711-a89e-34cfa17bfc9
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=aborted
+
+  文件: 2026-11-30T06-03-51-723Z_01a22b0d-742b-7ea3-bbbd-79c62c80755
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=aborted
+
+  文件: 2026-10-28T09-21-14-880Z_01a181d0-4e7b-7a11-a91f-66266935ac4
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"20261028092137fdf8e71d81f93fbcadd5\\"}"}}'}
+
+  文件: 2026-10-28T13-49-34-447Z_01a182c5-f76d-78d3-a99a-3bb9cfc83e7
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-10-28T13-58-37-629Z_01a182ce-413c-7310-96f0-a40edff3cef
+    outcome=aborted
+
+  文件: 2026-10-31T05-56-31-173Z_01a19087-f33c-7a10-9bac-f61d3e13548
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"20261031055654ffcbb542a2b66c7a81dd\\"}"}}'}
+
+  文件: 2026-11-03T04-13-28-931Z_01a19f9c-b1d8-7753-9eb6-6e51d264872
+    outcome=failed  error={'code': 'error', 'message': 'http error 429: {"error":{"code":"rate_limit_exceeded","gateway_hint":"rate limited by upstream; retry after reset","message":"{\\"code\\":6004,\\"msg\\":\\"usage exceeds frequency limit, but don\'t worry, your usage will reset at 2026-11-03 15:29:03 UTC+8, alternatively, you can switch to the other models to continue using it.\\",\\"requestId\\":\\"0cd7ab3080949929e8f14416aaf4841b\\"}","type":"api_error"}}'}
+
+  文件: 2026-11-04T14-31-09-854Z_01a1a6f8-8f1d-7532-a3d6-dc98a381fb6
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"202611041520179a597788324e6c26bf7f\\"}"}}'}
+
+  文件: 2026-11-23T09-28-45-399Z_01a207bc-8650-7b13-bd37-1e970fd4f8c
+    outcome=aborted
+
+  文件: 2026-11-15T03-26-22-867Z_01a1dd3d-e292-74a1-a047-387a6157eaa
+    outcome=declined
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-16T14-36-53-316Z_01a1e4ca-1cad-7a02-82c0-679602a2d62
+    outcome=aborted
+
+  文件: 2026-11-08T08-51-34-983Z_01a1ba5b-19c6-7793-bd61-6afb3e94e1a
+    outcome=aborted
+
+  文件: 2026-10-28T12-22-10-058Z_01a18275-f188-7013-a4e8-a28179ecde0
+    outcome=aborted
+
+  文件: 2026-11-06T05-36-03-274Z_01a1af5b-5ebc-7e93-a41d-c98e1b9d0c5
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-07T01-01-10-523Z_01a1b386-11fb-7b80-b7ba-f24af639d5c
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-08T13-24-12-726Z_01a1bb54-b324-7ec0-b8d9-d2b515fc70b
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"20261109042738eef6574435ada80eb73f\\"}"}}'}
+
+  文件: 2026-11-08T13-28-10-847Z_01a1bb58-555b-7351-8e5a-b29873cc090
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"2026110903085332644a9d8c220fe7ae31\\"}"}}'}
+
+  文件: 2026-11-09T08-37-54-174Z_01a1bf74-ef78-79c1-8436-661e9dd782a
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-09T12-59-20-610Z_01a1c064-4a6e-7580-9edc-e8dc6dfa94d
+    outcome=failed  error={'code': 'error', 'message': 'Provider finish_reason: content_filter'}
+
+  文件: 2026-11-12T05-19-36-472Z_dc7dd4bf-5344-4c2d-854f-9871fe9a83f
+    outcome=failed  error={'code': 'error', 'message': 'http error 400: {"error":{"code":"model_unavailable","gateway_hint":"model_blocked: 3 account(s) cooling down this model; earliest unblock at 2026-11-19T00:15:39+08:00; upstream: 11102 model not available","message":"model is unavailable on every account (per-model cooldown), try another model","type":"api_error"}}'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 400: {"error":{"code":"model_unavailable","gateway_hint":"model_blocked: 3 account(s) cooling down this model; earliest unblock at 2026-11-19T00:15:39+08:00; upstream: 11102 model not available","message":"model is unavailable on every account (per-model cooldown), try another model","type":"api_error"}}'}
+
+  文件: 2026-11-12T05-21-42-623Z_01a1ce34-64d6-7b63-8e2c-ee822ea8216
+    outcome=failed  error={'code': 'compaction_failed', 'message': 'abort error: Request was aborted'}
+
+  文件: 2026-11-12T12-36-26-258Z_01a1cfc2-65e6-77d0-874b-5090b2b5e5b
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-13T08-37-43-599Z_01a1d40e-3614-7b41-9c78-832b1a6f381
+    outcome=aborted
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-14T16-11-17-579Z_01a1dad3-d2a9-7bf2-877f-73bd113e8ef
+    outcome=aborted
+
+  文件: 2026-11-15T02-42-31-104Z_01a1dd15-b93e-7370-bfec-aaad8d85d13
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-15T13-20-20-460Z_01a1df5d-abe3-7210-bd02-fab32fbdbe7
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+  文件: 2026-11-16T13-38-43-177Z_01a1e494-db61-7320-825a-fea3c7102ce
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-17T00-20-04-584Z_01a1e6e0-092d-7c62-9284-1c19d58d692
+    outcome=aborted
+
+  文件: 2026-11-17T08-13-04-495Z_01a1e891-143f-75a3-ad27-d5b5f9c5a8b
+    outcome=aborted
+
+  文件: 2026-11-18T12-32-39-169Z_94a51ab2-f11c-4606-b6b4-a9dbefe5e91
+    outcome=failed  error={'code': 'error', 'message': 'http error 400: {"error":{"code":"model_unavailable","gateway_hint":"model_blocked: 3 account(s) cooling down this model; earliest unblock at 2026-11-19T00:15:39+08:00; upstream: 11102 model not available","message":"{\\"code\\":11102,\\"msg\\":\\"model [hy4free] service info not found\\",\\"requestId\\":\\"74338a1b3f1a5257618fa58c66a53836\\",\\"displayMsg\\":{\\"en\\":\\"Model unavailable. Please switch models\\",\\"zh\\":\\"当前模型不可用，请切换模型\\",\\"zh-hant\\":\\"目前模型無法使用，請切換模型\\"},\\"displayTips\\":{\\"en\\":\\"This model is not connected or is missing configuration, so the server cannot invoke it. Please check the model configuration or switch to another model.\\",\\"zh\\":\\"这个模型没有接入或缺少配置，服务端无法调用。请检查模型配置或换个模型。\\",\\"zh-hant\\":\\"此模型尚未接入或缺少設定，服務端無法呼叫。請檢查模型設定或改用其他模型。\\"},\\"actions\\":[\\"SWITCH_MODEL\\",\\"SUBMIT_FEEDBACK\\",\\"RETRY\\"]}","type":"api_error"}}'}
+    outcome=aborted
+
+  文件: 2026-11-20T02-22-08-068Z_01a1f6c2-dcbd-7772-a324-c81b1848b63
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-20T15-43-32-625Z_1eb5d2d8-b7f3-4279-a250-12f5e7315b0
+    outcome=failed  error={'code': 'compaction_failed', 'message': 'Turn prefix summarization aborted'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"2026112309533798d9cb488430db577e84\\"}"}}'}
+
+  文件: 2026-11-22T02-44-59-755Z_a4b8bf05-3760-46f7-a3b2-f9f28bbcdf8
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-22T05-28-27-507Z_1a491f4e-5197-4caf-bd46-3124d93e2fa
+    outcome=failed  error={'code': 'error', 'message': 'http error 429: {"error":{"code":"insufficient_quota","message":"WorkBuddy Local (7863): {\\"code\\":6004,\\"msg\\":\\"usage exceeds frequency limit, but don\'t worry, your usage will reset at 2026-12-02 18:22:51 UTC+8, alternatively, you can switch to the other models to continue using it.\\",\\"requestId\\":\\"a0ee22fa708ace81e09f784a49837427\\"} (out of its allowance: not asked again before Dec 2 18:22 UTC+8)","param":null,"type":"rate_limit_error"}}\n'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 429: {"error":{"code":"insufficient_quota","message":"WorkBuddy Local (7863): {\\"code\\":6004,\\"msg\\":\\"usage exceeds frequency limit, but don\'t worry, your usage will reset at 2026-12-02 18:22:51 UTC+8, alternatively, you can switch to the other models to continue using it.\\",\\"requestId\\":\\"a0ee22fa708ace81e09f784a49837427\\"} (out of its allowance: not asked again before Dec 2 18:22 UTC+8)","param":null,"type":"rate_limit_error"}}\n'}
+    outcome=failed  error={'code': 'error', 'message': 'http error 429: {"error":{"code":"insufficient_quota","message":"WorkBuddy Local (7863): {\\"code\\":6004,\\"msg\\":\\"usage exceeds frequency limit, but don\'t worry, your usage will reset at 2026-12-02 18:22:51 UTC+8, alternatively, you can switch to the other models to continue using it.\\",\\"requestId\\":\\"a0ee22fa708ace81e09f784a49837427\\"} (out of its allowance: not asked again before Dec 2 18:22 UTC+8)","param":null,"type":"rate_limit_error"}}\n'}
+
+  文件: 2026-11-23T04-21-47-628Z_c9b85c3f-5376-40a3-8fe3-9a269c42d78
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-23T09-39-10-639Z_43648717-09ce-4a2c-a9c0-460ec3a9355
+    outcome=failed  error={'code': 'error', 'message': 'sse error: error reading sse body: error decoding response body (caused by: request or response body error; error reading a body from connection; unexpected EOF during chunk size line)'}
+    outcome=failed  error={'code': 'error', 'message': 'WorkBuddy Edu (7864): Post "http://127.0.0.1:7864/v1/chat/completions": dial tcp 127.0.0.1:7864: connect: connection refused'}
+
+  文件: 2026-11-23T10-54-11-559Z_43be0648-4367-463b-afb8-8f8da6cf82a
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-23T12-33-25-206Z_814f573c-7006-45f5-8732-8a3122da475
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":0,\\"msg\\":\\"\\",\\"logid\\":\\"20261128124103a5bf884fb24e5e69214b\\"}"}}'}
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-23T12-38-26-723Z_28dfc8cf-7358-41cf-b00d-4f03b4960f0
+    outcome=aborted
+
+  文件: 2026-11-23T12-43-25-533Z_6f50b22b-7a75-4150-a42c-171f61a3437
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":0,\\"msg\\":\\"\\",\\"logid\\":\\"20261127165024026f5f456fc0b2999f27\\"}"}}'}
+
+  文件: 2026-11-23T13-11-33-591Z_317102cb-d421-4554-a68b-d76166530d0
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-23T13-14-01-970Z_888c4485-63ee-481b-be18-52fa51aacf1
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-24T07-37-41-631Z_88a4d433-4504-49a2-a607-66d54a64686
+    outcome=aborted
+
+  文件: 2026-11-24T08-43-27-724Z_5b1799d4-a74f-4920-8eb7-ae269da0696
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-25T14-10-33-472Z_88bb645a-2a46-42d7-b922-90be0214517
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-29T12-24-53-161Z_01a22743-eea7-7f81-aa2f-92b535ce10b
+    outcome=aborted
+
+  文件: 2026-11-09T10-43-27-433Z_01a1bfe7-e247-7501-8283-302d5df2163
+    outcome=aborted  error={'code': 'interrupted', 'message': 'Operation was interrupted before it could finish'}
+
+  文件: 2026-11-02T07-15-33-655Z_01a19b1d-0897-7af2-bad4-b226ce5d5b0
+    outcome=aborted
+
+  文件: 2026-10-27T14-24-13-113Z_01a17dbf-5337-7d21-b024-90eadfe9a9f
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned 429: {\\"code\\":3009,\\"msg\\":\\"model concurrency limit exceeded\\",\\"logid\\":\\"202610271426009d2c469740a5eeaf1ca8\\"}"}}'}
+
+  文件: 2026-11-09T13-54-52-623Z_9151176e-bc7e-4c12-8123-6fa04876ace
+    outcome=aborted
+
+  文件: 2026-11-11T11-24-19-147Z_8646a984-d019-40ad-afad-6647bdf36e3
+    outcome=aborted
+
+  文件: 2026-11-06T12-47-53-295Z_01a1b0e6-b9ce-7980-9d15-9338dc4c4ea
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+
+  文件: 2026-11-02T04-06-52-273Z_01a19a70-4871-7280-848e-b9d5bf51548
+    outcome=aborted
+
+  文件: 2026-11-02T04-19-45-722Z_01a19a7c-15b9-75f0-be22-3a4f73f0764
+    outcome=aborted
+
+  文件: 2026-11-02T04-52-20-017Z_01a19a99-e7b1-7780-84f2-4f8e0202284
+    outcome=failed  error={'code': 'error', 'message': 'http error 502: {"error":{"type":"translation_failed","message":"upstream returned invalid Anthropic message: {\\"code\\":1005,\\"msg\\":\\"exceed quota limit\\",\\"logid\\":\\"2026110204523996c1da888dfcb34a7d6b\\"}"}}'}
+
+  文件: 2026-11-02T05-58-15-189Z_01a19ad6-4193-7233-a28e-df71f14b246
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=aborted
+    outcome=failed  error={'code': 'error', 'message': 'http error 503: {"error":{"code":"no_healthy_account","gateway_hint":"no healthy account available in pool; check /status or retry later","message":"all accounts are temporarily unavailable, please retry later","type":"api_error"}}'}
+
+──────────────────────────────────────────────────────────────────────
+  操作时长分布
+──────────────────────────────────────────────────────────────────────
+  有效样本:  1039
+  最短:      0.0s
+  中位数:    3m09.4s
+  最长:      14h53m
+  平均值:    16m11.0s
+
+──────────────────────────────────────────────────────────────────────
+  用户 Prompt 主题分布
+──────────────────────────────────────────────────────────────────────
+  其他             701  (68.5%)
+  文件操作           125  (12.2%)
+  代码调试            49  (4.8%)
+  前端/UI           33  (3.2%)
+  代码分析            32  (3.1%)
+  系统运维            23  (2.2%)
+  学习研究            22  (2.2%)
+  文档生成            20  (2.0%)
+  部署/CI           18  (1.8%)
+
+──────────────────────────────────────────────────────────────────────
+  Top 15 最长会话
+──────────────────────────────────────────────────────────────────────
+     220h06m  ops=  8  tools= 494  2026-11-11T08-32-35-396Z_4c95c9da-a5fb-4
+      90h47m  ops= 28  tools= 649  2026-11-14T14-28-22-391Z_44a752ff-35a3-4
+      66h06m  ops=  4  tools=  66  2026-11-20T15-43-32-625Z_1eb5d2d8-b7f3-4
+      47h53m  ops=  9  tools=  80  2026-11-22T08-10-18-280Z_01a2024e-5727-7
+      42h59m  ops=  3  tools=  29  2026-11-28T13-55-26-684Z_01a22270-7b59-7
+      42h29m  ops= 40  tools= 538  2026-11-18T08-40-40-720Z_4c300905-48a0-4
+      38h27m  ops=  8  tools= 304  2026-11-14T11-41-13-797Z_72ea4bf2-ba9a-4
+      25h25m  ops=  9  tools=  80  2026-11-25T13-18-53-463Z_f52e8842-dfdf-4
+      25h10m  ops= 28  tools= 375  2026-11-16T13-38-43-177Z_01a1e494-db61-7
+      24h03m  ops=  8  tools= 287  2026-11-12T13-34-16-612Z_10a73df0-8094-4
+      23h18m  ops=  3  tools= 284  2026-11-10T10-39-20-593Z_86906c7c-d69a-4
+      22h04m  ops= 17  tools= 533  2026-11-08T08-51-34-983Z_01a1ba5b-19c6-7
+      20h46m  ops= 12  tools= 286  2026-11-14T11-22-09-289Z_0e29b739-6b8b-4
+      19h01m  ops=  5  tools=  17  2026-11-22T14-36-23-154Z_98298967-0c21-4
+      18h13m  ops=  3  tools=  51  2026-11-25T14-10-33-472Z_88bb645a-2a46-4
+
+──────────────────────────────────────────────────────────────────────
+  Top 15 最大会话（磁盘占用）
+──────────────────────────────────────────────────────────────────────
+     73622.1 KB  records=  2768  entries=1356  2026-11-14T14-28-22-391Z_44a752ff-35a3-4
+     68285.9 KB  records=  3325  entries=1665  2026-11-06T12-47-53-295Z_01a1b0e6-b9ce-7
+     55146.6 KB  records=  1354  entries= 692  2026-11-13T08-37-43-599Z_01a1d40e-3614-7
+     45836.6 KB  records=   566  entries= 287  2026-11-25T14-49-15-208Z_67a559ff-b112-4
+     45699.5 KB  records=130807  entries=1094  2026-11-02T07-15-33-655Z_01a19b1d-0897-7
+     31557.7 KB  records=  1192  entries= 596  2026-11-14T11-22-09-289Z_0e29b739-6b8b-4
+     29604.5 KB  records=   135  entries= 462  2026-11-30T08-44-36-532Z_01a22ba0-9f34-7
+     29378.0 KB  records=   980  entries= 878  2026-11-30T06-03-51-723Z_01a22b0d-742b-7
+     28495.4 KB  records=   242  entries= 511  2026-11-30T05-37-53-152Z_01a22af5-ac00-7
+     26839.8 KB  records=   788  entries= 394  2026-11-25T11-25-53-395Z_955ae1a8-4cbd-4
+     20986.7 KB  records=  1933  entries= 979  2026-11-11T08-32-35-396Z_4c95c9da-a5fb-4
+     20155.6 KB  records= 61052  entries= 469  2026-11-02T05-58-15-189Z_01a19ad6-4193-7
+     20046.0 KB  records=   537  entries= 268  2026-11-11T09-31-19-576Z_dcebd154-4d27-4
+     19808.1 KB  records= 35496  entries= 195  2026-10-27T14-24-13-113Z_01a17dbf-5337-7
+     19125.2 KB  records= 56030  entries= 291  2026-10-28T13-49-34-447Z_01a182c5-f76d-7
+
+──────────────────────────────────────────────────────────────────────
+  流式帧类型分布
+──────────────────────────────────────────────────────────────────────
+  toolcall_delta       434,977
+  thinking_delta       118,301
+  ?                     58,912
+  text_delta             9,760
+  toolcall_start         2,494
+  toolcall_end           2,494
+  start                  2,209
+  thinking_start         1,491
+  thinking_end           1,490
+  text_start               553
+  text_end                 553
+
+  Thinking 累计字符: 3,520,810
+  Text     累计字符: 169,920
+  推理-输出比:  20.72
+
+──────────────────────────────────────────────────────────────────────
+  工具调用参数摘要
+──────────────────────────────────────────────────────────────────────
+  [bash] (27795 次调用)
+    · pwd && ls -la
+    · git -C . remote -v 2>/dev/null; git -C . status 2>/dev/null | head -20
+    · find .rpi -maxdepth 3 -type f | head -50; echo "---"; find .rpi -maxdepth 3 -type d
+    · ls -d ~/*rssh* ~/*RSSH* ~/*Rssh* 2>/dev/null; echo "---"; ls ~ | head -40
+    · ls ~ | tail -40; echo "---"; ls ~/projects 2>/dev/null
+    ... 还有 27790 次
+
+  [docs] (392 次调用)
+    · {"topic": "list"}
+    · {"query": "magpie", "topic": "guide"}
+    · {"topic": "list"}
+    · {"topic": "guide", "query": "发布 release 版本"}
+    · {"query": "rpi-package"}
+    ... 还有 387 次
+
+  [durable] (22 次调用)
+    · {"action": "status"}
+    · {"action": "status"}
+    · {"action": "start", "name": "rpi-package issue triage 2026-11-15", "requestId": "triage-start-202611
+    · {"action": "checkpoint", "requestId": "triage-triage-done-01", "step": "triage", "status": "complete
+    · {"action": "checkpoint", "requestId": "triage-resolved-done-01", "step": "resolved", "status": "comp
+    ... 还有 17 次
+
+  [edit] (1137 次调用)
+    · /home/xiachen/rpi-package-git/.github/workflows/release-cargo.yml
+    · /home/xiachen/rpi-package-git/README.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    · /home/xiachen/rpi-package-git/packages/rpi-background-tasks/Cargo.toml
+    ... 还有 1132 次
+
+  [read] (1855 次调用)
+    · /home/xiachen/rpi-package-git/README.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    · /home/xiachen/rpi-package-git/docs/prebuilt-distribution.md
+    ... 还有 1850 次
+
+  [write] (468 次调用)
+    · /home/xiachen/rpi-package-git/packages/rpi-background-tasks/CHANGELOG.md
+    · /tmp/jitter/run.mjs
+    · /tmp/jitter/trace.mjs
+    · /tmp/jitter/probe.mjs
+    · /tmp/jitter/probe2.mjs
+    ... 还有 463 次
+
+======================================================================
+  报告结束
+======================================================================

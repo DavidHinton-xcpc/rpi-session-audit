@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rpi 会话审计报告</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --purple: #bc8cff;
+  --orange: #f0883e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+h1 .subtitle {
+  font-size: 14px;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.section { margin-bottom: 24px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.card .label {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.card .value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.card .value.green { color: var(--green); }
+.card .value.red { color: var(--red); }
+.card .value.yellow { color: var(--yellow); }
+.card .value.purple { color: var(--purple); }
+.card .value.accent { color: var(--accent); }
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.bar-row .bar-label {
+  width: 140px;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+.bar-row .bar {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  min-width: 2px;
+  transition: width 0.3s;
+}
+.bar-row .bar-value {
+  margin-left: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:hover { background: rgba(88, 166, 255, 0.06); }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag.completed { background: rgba(63, 185, 80, 0.15); color: var(--green); }
+.tag.aborted { background: rgba(210, 153, 34, 0.15); color: var(--yellow); }
+.tag.failed { background: rgba(248, 81, 73, 0.15); color: var(--red); }
+.tag.other { background: rgba(139, 148, 158, 0.15); color: var(--text-dim); }
+
+.chart-container { position: relative; }
+.chart-container svg { display: block; margin: 0 auto; }
+
+.footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.error-box {
+  background: rgba(248, 81, 73, 0.06);
+  border: 1px solid rgba(248, 81, 73, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.error-box .err-header {
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.error-box .err-detail {
+  color: var(--text-dim);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.note {
+  background: rgba(88, 166, 255, 0.06);
+  border: 1px solid rgba(88, 166, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.note strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>rpi 会话审计报告 <span class="subtitle">离线扫描所有 .rpi/sessions · 生成时间 2026-12-01 13:23:12 UTC</span></h1>
+
+<div class="note">
+  <strong>数据来源</strong>：全盘扫描 ~ 和各项目下 .rpi/sessions 目录下所有 .jsonl 会话文件（排除 .lock/.progress/.preview）。rpi 无归档机制，所有 .jsonl 均为有效会话。覆盖 708 个会话，时间跨度 2026-10-27 01:12:17 UTC → 2026-12-01 10:55:26 UTC。
+</div>
+
+<!-- ── 总览卡片 ── -->
+<div class="section">
+<h2>总览</h2>
+<div class="cards" id="overview-cards"></div>
+</div>
+
+<!-- ── 按项目分布 ── -->
+<div class="section">
+<h2>按项目分布</h2>
+<table id="project-table">
+<thead><tr><th>项目目录</th><th class="num">会话数</th><th class="num">记录数</th><th class="num">磁盘占用</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<!-- ── 按日期分布 ── -->
+<div class="section">
+<h2>会话按日期分布</h2>
+<div class="chart-container" id="date-chart"></div>
+</div>
+
+<!-- ── 工具使用 ── -->
+<div class="section">
+<h2>工具使用分布</h2>
+<div id="tool-bars"></div>
+</div>
+
+<!-- ── 操作结果 ── -->
+<div class="section">
+<h2>操作结果分布</h2>
+<div id="outcome-bars"></div>
+</div>
+
+<!-- ── 错误分析 ── -->
+<div class="section">
+<h2>错误/失败分析</h2>
+<div id="error-bars"></div>
+<div id="error-detail"></div>
+</div>
+
+<!-- ── 操作时长 ── -->
+<div class="section">
+<h2>操作时长统计</h2>
+<div class="cards" id="duration-cards"></div>
+</div>
+
+<!-- ── Prompt 主题 ── -->
+<div class="section">
+<h2>用户 Prompt 主题分布</h2>
+<div id="topic-bars"></div>
+</div>
+
+<!-- ── 流式帧 ── -->
+<div class="section">
+<h2>流式帧类型分布</h2>
+<div id="frame-bars"></div>
+<div id="ratio-info" class="note" style="margin-top:12px"></div>
+</div>
+
+<!-- ── Top 15 最长会话 ── -->
+<div class="section">
+<h2>Top 15 最长会话</h2>
+<table id="top-sessions-table">
+<thead><tr><th>时长</th><th class="num">操作数</th><th class="num">工具调用</th><th>项目</th><th>会话文件</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<!-- ── Top 15 最大会话 ── -->
+<div class="section">
+<h2>Top 15 最大会话（磁盘占用）</h2>
+<table id="top-size-table">
+<thead><tr><th class="num">大小</th><th class="num">记录数</th><th class="num">消息条目</th><th>项目</th><th>会话文件</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="footer">
+  rpi Session Audit · 由 rpi_session_audit.py + generate_html.py 自动生成 · 2026-12-01 13:23:12 UTC
+</div>
+
+<script>
+const DATA = {
+  "overview": {
+    "total_sessions": 708,
+    "total_records": 694834,
+    "total_entries": 62956,
+    "total_operations": 1055,
+    "total_tool_calls": 31689,
+    "total_size": 960211107,
+    "total_size_label": "915.7 MB",
+    "time_span": {
+      "start": 1793063537444,
+      "end": 1796122526289,
+      "label_start": "2026-10-27 01:12:17 UTC",
+      "label_end": "2026-12-01 10:55:26 UTC"
+    }
+  },
+  "project_data": [
+    {
+      "name": "xiachen/pi-rust",
+      "count": 316,
+      "size": 167663072,
+      "records": 48502
+    },
+    {
+      "name": "projects/rpi-web",
+      "count": 124,
+      "size": 103521123,
+      "records": 28651
+    },
+    {
+      "name": "home/xiachen",
+      "count": 96,
+      "size": 44305267,
+      "records": 108557
+    },
+    {
+      "name": "projects/task",
+      "count": 46,
+      "size": 343609584,
+      "records": 15525
+    },
+    {
+      "name": "xiachen/马原",
+      "count": 27,
+      "size": 86751384,
+      "records": 258426
+    },
+    {
+      "name": "xiachen/综英3",
+      "count": 21,
+      "size": 62275199,
+      "records": 88533
+    },
+    {
+      "name": "xiachen/ugee",
+      "count": 16,
+      "size": 9937041,
+      "records": 2823
+    },
+    {
+      "name": "projects/screen",
+      "count": 14,
+      "size": 4641671,
+      "records": 1259
+    },
+    {
+      "name": "xiachen/AFFINE",
+      "count": 8,
+      "size": 8526943,
+      "records": 1619
+    },
+    {
+      "name": "xiachen/dictation",
+      "count": 6,
+      "size": 4103218,
+      "records": 2328
+    },
+    {
+      "name": "xiachen/model_proxy",
+      "count": 6,
+      "size": 911131,
+      "records": 2640
+    },
+    {
+      "name": "rpi-web/frontend",
+      "count": 6,
+      "size": 1206,
+      "records": 0
+    },
+    {
+      "name": "马原/tiku",
+      "count": 6,
+      "size": 42399,
+      "records": 108
+    },
+    {
+      "name": "projects/rpi-extension",
+      "count": 4,
+      "size": 1835164,
+      "records": 695
+    },
+    {
+      "name": "xiachen/职规",
+      "count": 4,
+      "size": 69981376,
+      "records": 3367
+    },
+    {
+      "name": "xiachen/homework",
+      "count": 3,
+      "size": 2706,
+      "records": 5
+    },
+    {
+      "name": "Desktop/quiz",
+      "count": 2,
+      "size": 3310925,
+      "records": 191
+    },
+    {
+      "name": "projects/RSSH",
+      "count": 1,
+      "size": 744023,
+      "records": 458
+    },
+    {
+      "name": "projects/magpie",
+      "count": 1,
+      "size": 1251398,
+      "records": 340
+    },
+    {
+      "name": "xiachen/军理",
+      "count": 1,
+      "size": 46796277,
+      "records": 130807
+    }
+  ],
+  "date_data": [
+    {
+      "date": "2026-10-27",
+      "count": 2
+    },
+    {
+      "date": "2026-10-28",
+      "count": 10
+    },
+    {
+      "date": "2026-10-29",
+      "count": 3
+    },
+    {
+      "date": "2026-10-31",
+      "count": 12
+    },
+    {
+      "date": "2026-11-01",
+      "count": 4
+    },
+    {
+      "date": "2026-11-02",
+      "count": 32
+    },
+    {
+      "date": "2026-11-03",
+      "count": 1
+    },
+    {
+      "date": "2026-11-04",
+      "count": 11
+    },
+    {
+      "date": "2026-11-06",
+      "count": 3
+    },
+    {
+      "date": "2026-11-07",
+      "count": 29
+    },
+    {
+      "date": "2026-11-08",
+      "count": 8
+    },
+    {
+      "date": "2026-11-09",
+      "count": 29
+    },
+    {
+      "date": "2026-11-10",
+      "count": 37
+    },
+    {
+      "date": "2026-11-11",
+      "count": 25
+    },
+    {
+      "date": "2026-11-12",
+      "count": 91
+    },
+    {
+      "date": "2026-11-13",
+      "count": 13
+    },
+    {
+      "date": "2026-11-14",
+      "count": 34
+    },
+    {
+      "date": "2026-11-15",
+      "count": 41
+    },
+    {
+      "date": "2026-11-16",
+      "count": 9
+    },
+    {
+      "date": "2026-11-17",
+      "count": 12
+    },
+    {
+      "date": "2026-11-18",
+      "count": 12
+    },
+    {
+      "date": "2026-11-19",
+      "count": 39
+    },
+    {
+      "date": "2026-11-20",
+      "count": 76
+    },
+    {
+      "date": "2026-11-21",
+      "count": 17
+    },
+    {
+      "date": "2026-11-22",
+      "count": 16
+    },
+    {
+      "date": "2026-11-23",
+      "count": 59
+    },
+    {
+      "date": "2026-11-24",
+      "count": 12
+    },
+    {
+      "date": "2026-11-25",
+      "count": 16
+    },
+    {
+      "date": "2026-11-26",
+      "count": 5
+    },
+    {
+      "date": "2026-11-27",
+      "count": 2
+    },
+    {
+      "date": "2026-11-28",
+      "count": 25
+    },
+    {
+      "date": "2026-11-29",
+      "count": 9
+    },
+    {
+      "date": "2026-11-30",
+      "count": 7
+    },
+    {
+      "date": "2026-12-01",
+      "count": 6
+    }
+  ],
+  "tool_data": [
+    {
+      "name": "bash",
+      "count": 27813
+    },
+    {
+      "name": "read",
+      "count": 1856
+    },
+    {
+      "name": "edit",
+      "count": 1137
+    },
+    {
+      "name": "write",
+      "count": 469
+    },
+    {
+      "name": "docs",
+      "count": 392
+    },
+    {
+      "name": "durable",
+      "count": 22
+    }
+  ],
+  "outcome_data": [
+    {
+      "outcome": "completed",
+      "count": 857
+    },
+    {
+      "outcome": "aborted",
+      "count": 127
+    },
+    {
+      "outcome": "failed",
+      "count": 55
+    },
+    {
+      "outcome": "(未完成)",
+      "count": 15
+    },
+    {
+      "outcome": "declined",
+      "count": 1
+    }
+  ],
+  "error_data": [
+    {
+      "type": "outcome=aborted",
+      "count": 105
+    },
+    {
+      "type": "用户中断",
+      "count": 23
+    },
+    {
+      "type": "503 网关账号池耗尽",
+      "count": 20
+    },
+    {
+      "type": "本地代理连接失败",
+      "count": 10
+    },
+    {
+      "type": "其他错误",
+      "count": 7
+    },
+    {
+      "type": "502 上游配额超限",
+      "count": 7
+    },
+    {
+      "type": "400 模型不可用/冷却",
+      "count": 5
+    },
+    {
+      "type": "429 速率限制",
+      "count": 5
+    },
+    {
+      "type": "outcome=declined",
+      "count": 1
+    },
+    {
+      "type": "内容过滤",
+      "count": 1
+    }
+  ],
+  "duration_stats": {
+    "count": 1040,
+    "min": 0.007,
+    "median": 189.378,
+    "max": 53633.019,
+    "avg": 970.1811336538461
+  },
+  "topic_data": [
+    {
+      "topic": "其他",
+      "count": 701
+    },
+    {
+      "topic": "文件操作",
+      "count": 125
+    },
+    {
+      "topic": "代码调试",
+      "count": 49
+    },
+    {
+      "topic": "前端/UI",
+      "count": 33
+    },
+    {
+      "topic": "代码分析",
+      "count": 32
+    },
+    {
+      "topic": "系统运维",
+      "count": 23
+    },
+    {
+      "topic": "学习研究",
+      "count": 22
+    },
+    {
+      "topic": "文档生成",
+      "count": 21
+    },
+    {
+      "topic": "部署/CI",
+      "count": 18
+    }
+  ],
+  "top_sessions": [
+    {
+      "duration": 792367.969,
+      "duration_label": "220h06m",
+      "ops": 8,
+      "tools": 494,
+      "file": "2026-11-11T08-32-35-396Z_4c95c9da-a5fb-473c-924d-e",
+      "project": "projects/task"
+    },
+    {
+      "duration": 326873.896,
+      "duration_label": "90h47m",
+      "ops": 28,
+      "tools": 649,
+      "file": "2026-11-14T14-28-22-391Z_44a752ff-35a3-47b3-a5a7-4",
+      "project": "projects/task"
+    },
+    {
+      "duration": 238012.108,
+      "duration_label": "66h06m",
+      "ops": 4,
+      "tools": 66,
+      "file": "2026-11-20T15-43-32-625Z_1eb5d2d8-b7f3-4279-a250-1",
+      "project": "xiachen/pi-rust"
+    },
+    {
+      "duration": 172415.401,
+      "duration_label": "47h53m",
+      "ops": 9,
+      "tools": 80,
+      "file": "2026-11-22T08-10-18-280Z_01a2024e-5727-72c2-8a15-5",
+      "project": "projects/task"
+    },
+    {
+      "duration": 154794.196,
+      "duration_label": "42h59m",
+      "ops": 3,
+      "tools": 29,
+      "file": "2026-11-28T13-55-26-684Z_01a22270-7b59-72c2-a222-c",
+      "project": "home/xiachen"
+    },
+    {
+      "duration": 152965.877,
+      "duration_label": "42h29m",
+      "ops": 40,
+      "tools": 538,
+      "file": "2026-11-18T08-40-40-720Z_4c300905-48a0-42b1-8365-f",
+      "project": "projects/rpi-web"
+    },
+    {
+      "duration": 138467.903,
+      "duration_label": "38h27m",
+      "ops": 8,
+      "tools": 304,
+      "file": "2026-11-14T11-41-13-797Z_72ea4bf2-ba9a-48d2-a047-2",
+      "project": "projects/task"
+    },
+    {
+      "duration": 91545.84,
+      "duration_label": "25h25m",
+      "ops": 9,
+      "tools": 80,
+      "file": "2026-11-25T13-18-53-463Z_f52e8842-dfdf-4bd5-99f4-b",
+      "project": "projects/task"
+    },
+    {
+      "duration": 90655.553,
+      "duration_label": "25h10m",
+      "ops": 28,
+      "tools": 375,
+      "file": "2026-11-16T13-38-43-177Z_01a1e494-db61-7320-825a-f",
+      "project": "xiachen/pi-rust"
+    },
+    {
+      "duration": 86611.472,
+      "duration_label": "24h03m",
+      "ops": 8,
+      "tools": 287,
+      "file": "2026-11-12T13-34-16-612Z_10a73df0-8094-42a2-a4b6-b",
+      "project": "projects/task"
+    },
+    {
+      "duration": 83911.371,
+      "duration_label": "23h18m",
+      "ops": 3,
+      "tools": 284,
+      "file": "2026-11-10T10-39-20-593Z_86906c7c-d69a-4f34-afaa-9",
+      "project": "projects/rpi-web"
+    },
+    {
+      "duration": 79460.353,
+      "duration_label": "22h04m",
+      "ops": 17,
+      "tools": 533,
+      "file": "2026-11-08T08-51-34-983Z_01a1ba5b-19c6-7793-bd61-6",
+      "project": "xiachen/dictation"
+    },
+    {
+      "duration": 74781.227,
+      "duration_label": "20h46m",
+      "ops": 12,
+      "tools": 286,
+      "file": "2026-11-14T11-22-09-289Z_0e29b739-6b8b-432c-bc3c-5",
+      "project": "projects/task"
+    },
+    {
+      "duration": 68469.532,
+      "duration_label": "19h01m",
+      "ops": 5,
+      "tools": 17,
+      "file": "2026-11-22T14-36-23-154Z_98298967-0c21-47ff-945d-f",
+      "project": "projects/task"
+    },
+    {
+      "duration": 65626.069,
+      "duration_label": "18h13m",
+      "ops": 3,
+      "tools": 51,
+      "file": "2026-11-25T14-10-33-472Z_88bb645a-2a46-42d7-b922-9",
+      "project": "xiachen/pi-rust"
+    }
+  ],
+  "top_by_size": [
+    {
+      "size": 75389072,
+      "size_label": "73622.1 KB",
+      "records": 2768,
+      "entries": 1356,
+      "file": "2026-11-14T14-28-22-391Z_44a752ff-35a3-47b3-a5a7-4",
+      "project": "projects/task"
+    },
+    {
+      "size": 69924801,
+      "size_label": "68285.9 KB",
+      "records": 3325,
+      "entries": 1665,
+      "file": "2026-11-06T12-47-53-295Z_01a1b0e6-b9ce-7980-9d15-9",
+      "project": "xiachen/职规"
+    },
+    {
+      "size": 56470068,
+      "size_label": "55146.6 KB",
+      "records": 1354,
+      "entries": 692,
+      "file": "2026-11-13T08-37-43-599Z_01a1d40e-3614-7b41-9c78-8",
+      "project": "xiachen/pi-rust"
+    },
+    {
+      "size": 46936697,
+      "size_label": "45836.6 KB",
+      "records": 566,
+      "entries": 287,
+      "file": "2026-11-25T14-49-15-208Z_67a559ff-b112-4711-a89e-3",
+      "project": "projects/task"
+    },
+    {
+      "size": 46796277,
+      "size_label": "45699.5 KB",
+      "records": 130807,
+      "entries": 1094,
+      "file": "2026-11-02T07-15-33-655Z_01a19b1d-0897-7af2-bad4-b",
+      "project": "xiachen/军理"
+    },
+    {
+      "size": 32315117,
+      "size_label": "31557.7 KB",
+      "records": 1192,
+      "entries": 596,
+      "file": "2026-11-14T11-22-09-289Z_0e29b739-6b8b-432c-bc3c-5",
+      "project": "projects/task"
+    },
+    {
+      "size": 30315025,
+      "size_label": "29604.5 KB",
+      "records": 135,
+      "entries": 462,
+      "file": "2026-11-30T08-44-36-532Z_01a22ba0-9f34-78e0-a035-f",
+      "project": "projects/task"
+    },
+    {
+      "size": 30083043,
+      "size_label": "29378.0 KB",
+      "records": 980,
+      "entries": 878,
+      "file": "2026-11-30T06-03-51-723Z_01a22b0d-742b-7ea3-bbbd-7",
+      "project": "projects/task"
+    },
+    {
+      "size": 29179335,
+      "size_label": "28495.4 KB",
+      "records": 242,
+      "entries": 511,
+      "file": "2026-11-30T05-37-53-152Z_01a22af5-ac00-7520-97fc-6",
+      "project": "projects/task"
+    },
+    {
+      "size": 27484000,
+      "size_label": "26839.8 KB",
+      "records": 788,
+      "entries": 394,
+      "file": "2026-11-25T11-25-53-395Z_955ae1a8-4cbd-4495-89e1-6",
+      "project": "projects/task"
+    },
+    {
+      "size": 21490396,
+      "size_label": "20986.7 KB",
+      "records": 1933,
+      "entries": 979,
+      "file": "2026-11-11T08-32-35-396Z_4c95c9da-a5fb-473c-924d-e",
+      "project": "projects/task"
+    },
+    {
+      "size": 20639380,
+      "size_label": "20155.6 KB",
+      "records": 61052,
+      "entries": 469,
+      "file": "2026-11-02T05-58-15-189Z_01a19ad6-4193-7233-a28e-d",
+      "project": "xiachen/马原"
+    },
+    {
+      "size": 20527142,
+      "size_label": "20046.0 KB",
+      "records": 537,
+      "entries": 268,
+      "file": "2026-11-11T09-31-19-576Z_dcebd154-4d27-44a5-b34a-5",
+      "project": "projects/rpi-web"
+    },
+    {
+      "size": 20283453,
+      "size_label": "19808.1 KB",
+      "records": 35496,
+      "entries": 195,
+      "file": "2026-10-27T14-24-13-113Z_01a17dbf-5337-7d21-b024-9",
+      "project": "xiachen/综英3"
+    },
+    {
+      "size": 19584185,
+      "size_label": "19125.2 KB",
+      "records": 56030,
+      "entries": 291,
+      "file": "2026-10-28T13-49-34-447Z_01a182c5-f76d-78d3-a99a-3",
+      "project": "home/xiachen"
+    }
+  ],
+  "frame_data": [
+    {
+      "type": "toolcall_delta",
+      "count": 434977
+    },
+    {
+      "type": "thinking_delta",
+      "count": 118301
+    },
+    {
+      "type": "?",
+      "count": 58954
+    },
+    {
+      "type": "text_delta",
+      "count": 9760
+    },
+    {
+      "type": "toolcall_start",
+      "count": 2494
+    },
+    {
+      "type": "toolcall_end",
+      "count": 2494
+    },
+    {
+      "type": "start",
+      "count": 2209
+    },
+    {
+      "type": "thinking_start",
+      "count": 1491
+    },
+    {
+      "type": "thinking_end",
+      "count": 1490
+    },
+    {
+      "type": "text_start",
+      "count": 553
+    },
+    {
+      "type": "text_end",
+      "count": 553
+    }
+  ],
+  "thinking_chars": 3520810,
+  "text_chars": 169920,
+  "ratio": 20.72039783427495
+};
+
+// ── 总览卡片 ──
+(function() {
+  const o = DATA.overview;
+  const cards = [
+    {label: "会话总数", value: o.total_sessions.toLocaleString(), cls: "accent"},
+    {label: "记录总数", value: o.total_records.toLocaleString(), cls: ""},
+    {label: "消息条目", value: o.total_entries.toLocaleString(), cls: ""},
+    {label: "操作总数", value: o.total_operations.toLocaleString(), cls: ""},
+    {label: "工具调用", value: o.total_tool_calls.toLocaleString(), cls: "purple"},
+    {label: "磁盘占用", value: o.total_size_label, cls: "yellow"},
+  ];
+  document.getElementById("overview-cards").innerHTML = cards.map(c =>
+    `<div class="card"><div class="label">${c.label}</div><div class="value ${c.cls}">${c.value}</div></div>`
+  ).join("");
+})();
+
+// ── 项目表 ──
+(function() {
+  const tbody = document.querySelector("#project-table tbody");
+  tbody.innerHTML = DATA.project_data.map(p =>
+    `<tr><td>${p.name}</td><td class="num">${p.count}</td><td class="num">${p.records.toLocaleString()}</td><td class="num">${(p.size/1024/1024).toFixed(1)} MB</td></tr>`
+  ).join("");
+})();
+
+// ── 日期柱状图 ──
+(function() {
+  const data = DATA.date_data;
+  const max = Math.max(...data.map(d => d.count));
+  const w = 1100, h = Math.max(120, data.length * 22);
+  let bars = "";
+  data.forEach((d, i) => {
+    const bh = (d.count / max) * 100;
+    const y = i * 22;
+    bars += `<rect x="0" y="${y}" width="${bh}%" height="18" rx="3" fill="var(--accent)" opacity="${0.4 + 0.6 * (d.count/max)}"/>`;
+    bars += `<text x="4" y="${y + 14}" font-size="11" fill="var(--text-dim)">${d.date}</text>`;
+    bars += `<text x="${bh + 4}%" y="${y + 14}" font-size="11" fill="var(--text)" font-weight="600">${d.count}</text>`;
+  });
+  document.getElementById("date-chart").innerHTML =
+    `<svg width="${w}" height="${h}" viewBox="0 0 100 ${data.length * 22}" preserveAspectRatio="none">${bars}</svg>`;
+})();
+
+// ── 工具使用条 ──
+(function() {
+  const data = DATA.tool_data;
+  const max = Math.max(...data.map(d => d.count));
+  document.getElementById("tool-bars").innerHTML = data.map(d => {
+    const pct = (d.count / max) * 100;
+    return `<div class="bar-row"><div class="bar-label">${d.name}</div><div class="bar" style="width:${pct}%"></div><div class="bar-value">${d.count.toLocaleString()}</div></div>`;
+  }).join("");
+})();
+
+// ── 操作结果条 ──
+(function() {
+  const data = DATA.outcome_data;
+  const total = data.reduce((s, d) => s + d.count, 0);
+  const colors = {completed: "var(--green)", aborted: "var(--yellow)", failed: "var(--red)", "(未完成)": "var(--text-dim)", declined: "var(--text-dim)"};
+  document.getElementById("outcome-bars").innerHTML = data.map(d => {
+    const pct = total ? (d.count / total * 100) : 0;
+    const color = colors[d.outcome] || "var(--accent)";
+    return `<div class="bar-row"><div class="bar-label"><span class="tag ${d.outcome === 'completed' ? 'completed' : d.outcome === 'aborted' ? 'aborted' : d.outcome === 'failed' ? 'failed' : 'other'}">${d.outcome}</span></div><div class="bar" style="width:${pct}%;background:${color}"></div><div class="bar-value">${d.count} (${pct.toFixed(1)}%)</div></div>`;
+  }).join("");
+})();
+
+// ── 错误类型条 ──
+(function() {
+  const data = DATA.error_data;
+  const max = Math.max(...data.map(d => d.count));
+  document.getElementById("error-bars").innerHTML = data.map(d => {
+    const pct = (d.count / max) * 100;
+    return `<div class="bar-row"><div class="bar-label">${d.type}</div><div class="bar" style="width:${pct}%;background:var(--red)"></div><div class="bar-value">${d.count}</div></div>`;
+  }).join("");
+})();
+
+// ── 错误详情 ──
+(function() {
+  const boxes = [];
+  // 从会话中提取关键错误信息
+  DATA.project_data.forEach(p => {});  // placeholder
+  document.getElementById("error-detail").innerHTML = boxes.join("");
+})();
+
+// ── 时长卡片 ──
+(function() {
+  const d = DATA.duration_stats;
+  const cards = [
+    {label: "有效样本", value: d.count.toLocaleString(), cls: ""},
+    {label: "最短", value: fmtDur(d.min), cls: "green"},
+    {label: "中位数", value: fmtDur(d.median), cls: "accent"},
+    {label: "平均值", value: fmtDur(d.avg), cls: "yellow"},
+    {label: "最长", value: fmtDur(d.max), cls: "red"},
+  ];
+  document.getElementById("duration-cards").innerHTML = cards.map(c =>
+    `<div class="card"><div class="label">${c.label}</div><div class="value ${c.cls}">${c.value}</div></div>`
+  ).join("");
+})();
+
+// ── Prompt 主题 ──
+(function() {
+  const data = DATA.topic_data;
+  const max = Math.max(...data.map(d => d.count));
+  document.getElementById("topic-bars").innerHTML = data.map(d => {
+    const pct = (d.count / max) * 100;
+    return `<div class="bar-row"><div class="bar-label">${d.topic}</div><div class="bar" style="width:${pct}%;background:var(--purple)"></div><div class="bar-value">${d.count} (${(d.count/DATA.topic_data.reduce((s,d)=>s+d.count,0)*100).toFixed(1)}%)</div></div>`;
+  }).join("");
+})();
+
+// ── 流式帧 ──
+(function() {
+  const data = DATA.frame_data;
+  const max = Math.max(...data.map(d => d.count));
+  document.getElementById("frame-bars").innerHTML = data.map(d => {
+    const pct = (d.count / max) * 100;
+    return `<div class="bar-row"><div class="bar-label">${d.type}</div><div class="bar" style="width:${pct}%;background:var(--orange)"></div><div class="bar-value">${d.count.toLocaleString()}</div></div>`;
+  }).join("");
+  document.getElementById("ratio-info").innerHTML =
+    `Thinking 累计字符: <strong>${DATA.thinking_chars.toLocaleString()}</strong> · Text 累计字符: <strong>${DATA.text_chars.toLocaleString()}</strong> · 推理-输出比: <strong>${DATA.ratio.toFixed(2)}</strong>`;
+})();
+
+// ── Top 15 最长会话 ──
+(function() {
+  const tbody = document.querySelector("#top-sessions-table tbody");
+  tbody.innerHTML = DATA.top_sessions.map(s =>
+    `<tr><td>${s.duration_label}</td><td class="num">${s.ops}</td><td class="num">${s.tools}</td><td>${s.project}</td><td style="color:var(--text-dim)">${s.file}</td></tr>`
+  ).join("");
+})();
+
+// ── Top 15 最大会话 ──
+(function() {
+  const tbody = document.querySelector("#top-size-table tbody");
+  tbody.innerHTML = DATA.top_by_size.map(s =>
+    `<tr><td class="num">${s.size_label}</td><td class="num">${s.records.toLocaleString()}</td><td class="num">${s.entries.toLocaleString()}</td><td>${s.project}</td><td style="color:var(--text-dim)">${s.file}</td></tr>`
+  ).join("");
+})();
+
+function fmtDur(s) {
+  if (s < 60) return s.toFixed(1) + "s";
+  if (s < 3600) return Math.floor(s/60) + "m" + (s%60).toFixed(0).padStart(2,'0') + "s";
+  return Math.floor(s/3600) + "h" + Math.floor((s%3600)/60) + "m";
+}
+</script>
+
+</body>
+</html>
